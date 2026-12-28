@@ -64,18 +64,19 @@ pipeline {
                     docker tag ${DOCKER_IMAGE}:${IMAGE_TAG} ${DOCKER_IMAGE}:latest
                 """
 
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: env.DOCKER_CREDENTIALS_ID,
-                        usernameVariable: 'DOCKER_USER',
-                        passwordVariable: 'DOCKER_PASS'
-                    )
-                ]) {
-                    powershell '$env:DOCKER_PASS | docker login -u $env:DOCKER_USER --password-stdin; exit $LASTEXITCODE'
+                withCredentials([usernamePassword(
+                    credentialsId: env.DOCKER_CREDENTIALS_ID,
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    powershell '''
+                        Write-Host "Username OK: $($env:DOCKER_USER -ceq 'sahasubir29')"
+                        Write-Host "Is a token: $($env:DOCKER_PASS.StartsWith('dckr_pat_'))"
+                        Write-Host "Extra spaces: $($env:DOCKER_PASS -cne $env:DOCKER_PASS.Trim())"
+                    '''
                     bat '@echo %DOCKER_PASS%| docker login -u %DOCKER_USER% --password-stdin'
                     bat "docker push ${DOCKER_IMAGE}:${IMAGE_TAG}"
                     bat "docker push ${DOCKER_IMAGE}:latest"
-
                     bat 'docker logout'
                 }
             }
