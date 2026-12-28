@@ -1,6 +1,6 @@
 // dashboard_/WidgetRenderer.jsx
 
-import WidgetRegistry from "./WidgetRegistry";
+import WidgetRegistry from "./widgetRegistry";
 
 
 export default function WidgetRenderer({ widget }) {
