@@ -72,7 +72,7 @@ pipeline {
                     )
                 ]) {
                     powershell '$env:DOCKER_PASS | docker login -u $env:DOCKER_USER --password-stdin; exit $LASTEXITCODE'
-
+                    bat '@echo %DOCKER_PASS%| docker login -u %DOCKER_USER% --password-stdin'
                     bat "docker push ${DOCKER_IMAGE}:${IMAGE_TAG}"
                     bat "docker push ${DOCKER_IMAGE}:latest"
 
