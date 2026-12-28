@@ -95,9 +95,9 @@ pipeline {
                 branch 'master'
             }
             steps {
-                bat """
-                    powershell -NoProfile -Command "$$url='http://localhost:8085'; $$ok=$false; for ($$i=1; $$i -le 12; $$i++) { try { $$r=Invoke-WebRequest -Uri $$url -UseBasicParsing -TimeoutSec 5; if ($$r.StatusCode -eq 200) { $$ok=$true; break } } catch { Start-Sleep -Seconds 5 } }; if (-not $$ok) { Write-Error 'Frontend health check failed'; exit 1 }"
-                """
+                bat '''
+                    powershell -NoProfile -Command "$url='http://localhost:8085'; $ok=$false; for ($i=1; $i -le 12; $i++) { try { $r=Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 5; if ($r.StatusCode -eq 200) { $ok=$true; break } } catch { Start-Sleep -Seconds 5 } }; if (-not $ok) { Write-Error 'Frontend health check failed'; exit 1 }"
+                '''
             }
         }
     }
