@@ -300,7 +300,26 @@ Run lint:
 
 ---
 
-## 17. Important Note About requirements.txt
+## 17. Jenkins Docker Hub Credentials
+
+The Jenkins pipeline expects a Username with password credential whose ID is
+`docker-hub-creds`.
+
+In Jenkins:
+
+1. Open **Manage Jenkins** > **Credentials**.
+2. Add a credential for the scope used by this pipeline.
+3. Select **Username with password**.
+4. Enter the Docker Hub username and password or access token.
+5. Set the **ID** exactly to `docker-hub-creds`.
+6. Save, then run the build again.
+
+The credential ID is also defined as `DOCKER_CREDENTIALS_ID` in `Jenkinsfile`
+and can be changed there if Jenkins uses a different ID.
+
+---
+
+## 18. Important Note About requirements.txt
 
 This project is NOT a Python application.
 

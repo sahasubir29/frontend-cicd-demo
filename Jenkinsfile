@@ -7,6 +7,7 @@ pipeline {
         IMAGE_TAG = "${BUILD_NUMBER}"
         CONTAINER_NAME = "react-frontend"
         NETWORK_NAME = "app-network"
+        DOCKER_CREDENTIALS_ID = "docker-hub-creds"
     }
 
     stages {
@@ -65,7 +66,7 @@ pipeline {
 
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'docker-hub-creds',
+                        credentialsId: env.DOCKER_CREDENTIALS_ID,
                         usernameVariable: 'DOCKER_USER',
                         passwordVariable: 'DOCKER_PASS'
                     )
