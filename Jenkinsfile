@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "subir/demo-frontend"
+        DOCKER_IMAGE = "sahasubir29/demo-frontend"
         IMAGE_TAG = "${BUILD_NUMBER}"
         CONTAINER_NAME = "react-frontend"
         NETWORK_NAME = "app-network"
