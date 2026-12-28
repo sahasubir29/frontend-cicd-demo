@@ -1,0 +1,17 @@
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dpacompass-frontend:1.0
+    container_name: dpacompass-frontend
+    ports:
+      - "3000:80"
+    environment:
+      API_BASE_URL: ${VITE_API_BASE_URL:?Set VITE_API_BASE_URL in frontend/.env}
+      SOCKET_BASE_URL: ${VITE_SOCKET_BASE_URL:?Set VITE_SOCKET_BASE_URL in frontend/.env}
+      CONSENT_API_BASE_URL: ${VITE_CONSENT_API_BASE_URL:?Set VITE_CONSENT_API_BASE_URL in frontend/.env}
+      DATA_BREACH_API_BASE_URL: ${VITE_DATA_BREACH_API_BASE_URL:?Set VITE_DATA_BREACH_API_BASE_URL in frontend/.env}
+      REPORT_GENERATION_BASE_URL: ${VITE_REPORT_GENERATION_BASE_URL:-}
+    restart: unless-stopped

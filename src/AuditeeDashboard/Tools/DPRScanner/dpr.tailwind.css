@@ -1,0 +1,86 @@
+/* Scoped Tailwind source. Compile without Preflight to preserve the host application. */
+.dr { @apply mx-auto min-h-screen max-w-7xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-800 sm:p-7; font-family:Inter,system-ui,sans-serif;overflow-wrap:anywhere }
+.dr * {box-sizing:border-box}
+.dr button,.dr input,.dpr-import input,.dpr-import button { @apply rounded-lg border border-solid border-slate-200 bg-white px-4 py-2 text-sm text-slate-700; font-family:inherit }
+.dr button,.dr summary,.dpr-import button{@apply cursor-pointer font-semibold}
+.dr button:hover,.dr summary:hover{@apply text-teal-800 border-teal-400}
+.dr :focus-visible,.dpr-import :focus-visible{@apply outline outline-2 outline-offset-2 outline-teal-600}
+.dr a,.dr strong{@apply text-teal-700 font-semibold}
+.dr a:hover{text-decoration:underline}
+.dr header{@apply relative overflow-hidden rounded-2xl bg-slate-900 px-6 py-6 text-white sm:px-9;background:radial-gradient(circle at 87% 90%,transparent 80px,#ffffff16 81px,transparent 82px,transparent 126px,#ffffff16 127px,transparent 128px,transparent 171px,#ffffff16 172px,transparent 173px),linear-gradient(110deg,#0e223a,#134e56)}
+.dr header small,.dr header a{@apply text-teal-100}
+.dr h1,.dr h2,.dr h3,.dr h4{@apply mt-3 mb-2 font-bold leading-tight tracking-tight}
+.dr h1{@apply text-3xl sm:text-4xl}
+.dr h2{@apply text-2xl mr-auto}
+.dr h3{@apply text-lg}
+.dr p{@apply my-2 text-slate-600}
+.dr p[role]{@apply bg-amber-50 text-amber-900 rounded-lg p-4}
+.dr-toolbar,.dr nav,.dpr-import{@apply flex flex-wrap items-center gap-2 mb-4}
+.dr-toolbar:empty{display:none}
+.dr nav{@apply my-5 border-0 border-b border-solid border-slate-200 pb-3}
+.dr nav button{@apply bg-transparent border-transparent}
+.dr nav button[aria-pressed=true],.dpr-import button{@apply bg-teal-700 text-white}
+.dr-grid,.dr-pair,.dr-files{@apply grid gap-3 my-4 grid-cols-1 md:grid-cols-2}
+.dr-grid{@apply grid-cols-2 md:grid-cols-4}
+.dr .dr-grid button,.dr .dr-card,.dr details,.dr-files>div,.dpr-import{@apply rounded-xl border border-solid border-slate-200 bg-white p-4 text-left sm:p-5}
+.dr .dr-grid button:hover,.dr .dr-card:hover{@apply border-teal-500 shadow-sm}
+.dr-grid b{@apply block text-3xl mt-2}
+.dr small{@apply block text-xs leading-relaxed}
+.dr details{@apply my-3}
+.dr summary{list-style:revert}
+.dr em,.dr-pill,.dr .cw-tag{@apply inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold not-italic text-amber-800}
+.dr-pill{text-transform:capitalize}
+.dr summary em,.dr summary .dr-pill{@apply ml-2}
+.dr .good,.dr .cw-found{@apply bg-emerald-50 text-emerald-800}
+.dr .bad,.dr .cw-missing{@apply bg-rose-50 text-rose-800}
+.dr .cw-partial{@apply bg-blue-50 text-blue-800}
+.dr .cw-neutral{@apply bg-slate-100 text-slate-600}
+.dr dialog{@apply m-auto rounded-xl border-0 p-5;max-height:90vh;width:min(94vw,980px);overflow:auto}
+.dr dialog::backdrop{background:#0f172abf}
+.dr img,.dr input{@apply max-w-full}
+.dr img{@apply block mt-3}
+.dr .cw-filter,.dr .cw-switch,.cw-between{@apply flex items-center flex-wrap gap-2}
+.cw-between{@apply justify-between}
+.cw-filter{@apply mb-5}
+.cw-filter button b{@apply ml-1 opacity-70 tabular-nums}
+.cw-filter small{@apply ml-auto font-medium text-slate-600}
+.dr .cw-filter button[aria-pressed=true]{@apply bg-slate-800 border-slate-800 text-white}
+.cw-layout{@apply grid gap-5 items-start;grid-template-columns:minmax(285px,31%) minmax(0,1fr)}
+.cw-index,.cw-panel,.cw-empty{@apply rounded-2xl bg-white border border-solid border-slate-200 min-w-0 shadow-sm}
+.cw-caption{@apply flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-slate-500}
+.cw-index>.cw-caption{@apply p-5}
+.cw-index{@apply overflow-hidden}
+.dr .cw-choice{@apply grid gap-3 items-center w-full text-left rounded-none border-0 border-t border-solid border-slate-100 py-4;grid-template-columns:auto minmax(0,1fr) auto}
+.dr .cw-choice:hover{@apply bg-slate-50}
+.dr .cw-choice[aria-pressed=true]{@apply bg-teal-50 text-teal-900;box-shadow:inset 4px 0 #0d9488}
+.cw-code{@apply text-xs font-bold text-slate-500}
+.cw-choice>span:nth-child(2){@apply flex flex-col items-start gap-1.5}
+.cw-panel,.cw-empty{@apply p-4 sm:p-6}
+.dr .cw-panel h3{@apply text-xl}
+.dr .cw-notes{@apply p-0 border-0 font-normal}
+.dr .cw-notes summary{@apply text-teal-700 text-sm}
+.cw-pages{@apply border-0 border-t border-solid border-slate-200 mt-5 pt-5}
+.cw-switch{@apply my-3}
+.dr .cw-switch button{@apply py-1.5 px-3 text-xs}
+.dr .cw-switch button[aria-pressed=true]{@apply bg-teal-50 text-teal-800 border-teal-500}
+.cw-finding{@apply rounded-xl bg-slate-50 p-4}
+.cw-finding a{@apply inline-flex items-center gap-1 text-xs}
+.cw-finding small{@apply text-slate-500}
+.cw-items span{@apply inline-block mr-2 mt-1 px-2 py-1 bg-white border border-solid border-slate-200 rounded-md text-xs}
+.cw-advice{@apply my-4 flex items-start gap-3 text-teal-900 bg-teal-50 rounded-xl p-4}
+.cw-advice svg{@apply shrink-0}
+.dr .cw-advice p{@apply my-0 text-teal-900}
+.cw-proof{@apply mt-5}
+.dr .cw-proof .dr-files>div{@apply p-2}
+.dr-files small{@apply text-slate-500 mt-2}
+.dpr-import label{@apply mr-auto font-semibold text-slate-800}
+.dpr-import input{@apply min-w-0 max-w-full}
+.dpr-import span{@apply w-full text-rose-800}
+.dpr-import button:disabled{@apply opacity-60}
+@media(max-width:830px){.cw-layout{grid-template-columns:minmax(0,1fr)}.cw-index{display:flex;overflow-x:auto}.cw-index>.cw-caption{display:none}.dr .cw-choice{min-width:220px}.dr .cw-choice[aria-pressed=true]{box-shadow:inset 0 -3px #0d9488}.cw-filter small{margin-left:0}}
+.dr .cw-metrics{@apply grid grid-cols-1 gap-3 md:grid-cols-3 mb-4}
+.dr .cw-metrics>div{@apply rounded-xl border border-solid border-slate-200 bg-white p-5}
+.dr .cw-metrics small{@apply text-slate-600}
+.dr .cw-metrics>div:nth-child(2) h3{@apply text-amber-800}
+.dr .cw-route{@apply my-3 bg-slate-50 rounded-lg p-4}
+.dr .cw-route p,.dr .cw-route a{@apply text-xs}
