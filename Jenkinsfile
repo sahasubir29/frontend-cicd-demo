@@ -10,6 +10,20 @@ pipeline {
     }
 
     stages {
+        stage('Check Docker') {
+            steps {
+                bat '''
+                    echo Checking Docker CLI...
+                    where.exe docker
+
+                    echo Checking Docker version...
+                    docker --version
+
+                    echo Checking Docker engine...
+                    docker info
+                '''
+            }
+        }
         stage('Checkout') {
             steps {
                 checkout scm
